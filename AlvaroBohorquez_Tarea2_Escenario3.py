@@ -1,7 +1,14 @@
-# ESCENARIO 3: Copie exactamente este bloque para auditor
 import time
-monitoreo = 1
-nivel = 5
+print("Estudiante : Alvaro Bohorquez")
+try:
+    nivel = int(input("Ingrese el nivel del tanque (0-100): "))
+except ValueError:
+    print("Error: debe ingresar un número entero")
+    exit()
+if nivel < 0 or nivel > 100:
+    print("ERROR: Nivel fuera de rango del sensor")
+    exit()
+monitoreo = True
 while monitoreo:
     if nivel == 0 or nivel == 100:
        print("ERROR: Falla de lectura del sensor")     
@@ -18,3 +25,4 @@ while monitoreo:
         print("Control: Bomba apagada - Tanque lleno")
         nivel -= 40
         time.sleep(2)
+        monitoreo = False   # Fin del monitoreo

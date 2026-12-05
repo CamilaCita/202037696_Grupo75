@@ -1,0 +1,35 @@
+Python python 
+# ESCENARIO 4: Copie exactamente este bloque  
+for ciclo in range(50): 
+if caudal > 25: 
+print("VALIDACION: Lote descartado por turbulencia") 
+break 
+if caudal < 12: 
+print("Ajuste: Abriendo electrovalvula de entrada") 
+caudal +=1.5 
+elif caudal >= 12 and caudal <= 18: 
+print("Ajuste: Caudal de destilacion en zona optima") 
+caudal +=0.1 
+else: 
+print("Ajuste: Cerrando compuerta por exceso de 
+flujo") 
+caudal -=2.0 
+for ciclo in range(50):  
+    if caudal > 25: 
+            print("VALIDACION: Lote descartado por 
+turbulencia") 
+    break  
+ if caudal < 12: 
+        print("Ajuste: Abriendo electrovalvula de 
+entrada") 
+    caudal += 1.5  
+ 
+    elif caudal >= 12 and caudal <= 18: 
+ 
+    print("Ajuste: caudal de destilacion en zona optima") 
+    caudal += 0.1 
+ 
+    else: 
+    print("Ajuste: Cerrado compuerta por exceso de 
+flujo") 
+    caudal -= 2.0 

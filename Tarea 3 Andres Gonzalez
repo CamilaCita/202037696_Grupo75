@@ -1,0 +1,38 @@
+#ESCENARIO 1: Copie exactamente 
+este bloque para auditar 
+mapa_bme680 = { 
+    "0x60": {"status": True, "calib_val": 
+12, "limit": 100}, 
+    "0x60": ["status", False, "calib_val", 
+14], # CLAVE DUPLICADA Y MEZCLA DE 
+LISTA 
+    "0x61": {"status": True, "calib_val": 
+55 "limit": 200, # ERROR DE SINTAXIS: 
+FALTA COMA Y LLAVE 
+    "0x62": "status": False, "calib_val": 
+88, "limit": 90 } # REGISTRO MAL 
+ANIDADO
+mapa_bme680 = { 
+    "0x60_A": {"status": True, 
+"calib_val": 12, "limit": 100}, 
+    "0x60_B": {"status": False, 
+"calib_val": 14, "limit": 100}, 
+    "0x61": {"status": True, "calib_val": 
+55, "limit": 200}, 
+    "0x62": {"status": False, 
+"calib_val": 88, "limit": 90}, 
+} 
+ 
+# Simulación de lectura y verificación 
+de registros 
+for registro, datos in 
+mapa_bme680.items(): 
+    estado = "ACTIVO" if 
+datos["status"] else "INACTIVO" 
+    alerta = "FUERA DE LÍMITE" if 
+datos["calib_val"] > datos["limit"] else 
+"OK" 
+    print(f"Registro {registro} | Estado: 
+{estado} | Calibración: 
+{datos['calib_val']}/{datos['limit']} 
+({alerta})") 
